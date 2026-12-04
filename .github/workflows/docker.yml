@@ -1,0 +1,10 @@
+name: docker-build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t yubi-mm .
+      - run: docker run --rm yubi-mm
+      - run: docker run --rm yubi-mm python -m pytest -q
