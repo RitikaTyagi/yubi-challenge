@@ -94,6 +94,7 @@ class LOBMarketEnv:
         self.lam_buy = self.adv.A_buy
         self.lam_sell = self.adv.A_sell
         self.fill_log: List[Dict] = []   # every MM fill, for tests and benchmarks
+        self._refresh_competitor()
         return self._obs()
 
     def _obs(self) -> np.ndarray:
@@ -106,6 +107,7 @@ class LOBMarketEnv:
                 self.lam_buy / 50.0,
                 self.lam_sell / 50.0,
                 self.sigma / 2.0,
+                self.comp_half,   # competitor's quoted half-spread, read off the book
             ],
             dtype=np.float32,
         )
@@ -118,6 +120,7 @@ class LOBMarketEnv:
         ask = math.ceil((self.S + c.bg_half_spread) / TICK)
         self.book.submit(BG, Side.BUY, bid, c.bg_size)
         self.book.submit(BG, Side.SELL, ask, c.bg_size)
+        self.comp_half = (ask - bid) * TICK / 2.0   # what an agent sees in the book
 
     def _record(self, fills, s_start: float) -> None:
         for f in fills:
