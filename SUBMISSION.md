@@ -3,7 +3,7 @@
 **Candidate Name:** Ritika Tyagi
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE11115
 **GitHub Repository Link:** https://github.com/RitikaTyagi/yubi-challenge
-**Target Commit Hash:** [output of `git rev-parse HEAD`]
+**Target Commit Hash:** d4d6dfdf8ee5ce8d5e3177b9674e36663920d3e7 (final code; the next commit only adds this line)
 
 ## 1. Problem Definition
 Quote bid and ask prices continuously in a limit order book, earning the spread while surviving inventory risk, adverse selection from clustered one-sided order flow, and competing liquidity providers. Success: high risk-adjusted wealth, bounded inventory, stability under changing conditions.
